@@ -1,0 +1,10 @@
+{
+  "id": 2,
+  "slug": "the-perfect-flip-window",
+  "title": "The Perfect Flip Window",
+  "difficulty": "Easy",
+  "pattern": "Sliding Window",
+  "functionName": { "typescript": "longestFlipWindow", "python": "longest_flip_window" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
