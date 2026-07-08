@@ -40,7 +40,7 @@ Hard constraint honored throughout: the judge is deterministic and browser-only,
   2. A step may not start before its ticket's previous step finishes.
   3. Among tools whose `can` includes the step, the agent picks the one that is free earliest; tie: smaller `minutes`; tie: lower tool index.
   4. The step starts at `max(chosen tool's free time, ticket's previous step finish)`; the tool is then busy until `start + minutes`.
-  Return the trace as one row per step in start order: `[ticketIndex, stepIndex, toolIndex, startMinute]`.
+  Return the trace as one row per step, in the order the agent issues the calls (global FIFO order, which is not always chronological start order): `[ticketIndex, stepIndex, toolIndex, startMinute]`.
 - **Signatures:** `shortOrderAgent(tickets: string[][], tools: { name: string; can: string[]; minutes: number }[]): number[][]` / `short_order_agent(tickets: list[list[str]], tools: list[dict]) -> list[list[int]]`
 - **Judging:** deepEqual.
 - **Constraints:** `1 <= tickets <= 50`, `1 <= steps per ticket <= 10`, `1 <= tools <= 10`, `1 <= minutes <= 30`. Every step name is guaranteed coverable by at least one tool. Distinct from problem 04: capability routing plus per-ticket chaining, not identical machines.

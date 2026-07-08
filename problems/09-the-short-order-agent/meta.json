@@ -1,0 +1,10 @@
+{
+  "id": 9,
+  "slug": "the-short-order-agent",
+  "title": "The Short-Order Agent",
+  "difficulty": "Medium",
+  "pattern": "Agents / Tool Use",
+  "functionName": { "typescript": "shortOrderAgent", "python": "short_order_agent" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
