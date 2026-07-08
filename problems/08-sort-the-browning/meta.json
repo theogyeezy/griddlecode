@@ -1,0 +1,10 @@
+{
+  "id": 8,
+  "slug": "sort-the-browning",
+  "title": "Sort the Browning",
+  "difficulty": "Medium",
+  "pattern": "ML / k-Means",
+  "functionName": { "typescript": "sortTheBrowning", "python": "sort_the_browning" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
