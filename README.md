@@ -1,7 +1,8 @@
 # GriddleCode 🥞
 
-Six LeetCode-style problems about cooking gourmet pancakes and french toast
-from scratch. Solve them in TypeScript or Python 3, judged entirely in your
+Ten LeetCode-style problems about cooking gourmet pancakes and french toast
+from scratch, including two machine learning problems and two problems
+about building agents, all judged deterministically. Solve them in TypeScript or Python 3, judged entirely in your
 browser: TypeScript runs through Sucrase in a Web Worker, Python runs on
 Pyodide (real CPython in WASM). No accounts, no servers.
 
