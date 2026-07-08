@@ -1,0 +1,10 @@
+{
+  "id": 3,
+  "slug": "pain-perdu",
+  "title": "Pain Perdu",
+  "difficulty": "Medium",
+  "pattern": "Dynamic Programming",
+  "functionName": { "typescript": "maxRichness", "python": "max_richness" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
