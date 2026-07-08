@@ -109,6 +109,13 @@
         ]
       ],
       "expected": [-1, 0]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [{ "kind": "action", "tool": "taste", "args": [] }]
+      ],
+      "expected": [0, 2]
     }
   ]
 }

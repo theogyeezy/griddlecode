@@ -10,7 +10,7 @@ async function replaceEditor(page: import('@playwright/test').Page, code: string
   await page.keyboard.insertText(code)
 }
 
-test('problem list shows all six problems', async ({ page }) => {
+test('problem list shows all ten problems', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('link', { name: /Mise en Place/ })).toBeVisible()
   await expect(page.getByRole('link', { name: /Crêpes Suzette/ })).toBeVisible()

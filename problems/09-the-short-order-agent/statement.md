@@ -1,8 +1,8 @@
 Saturday, 8:59 a.m. You wired an agent to the pass. Its tool belt is the
 line itself: griddle zones, the toaster, the egg station, plating. Like
 every tool-calling agent, it runs one loop: read the next step off the
-ticket, pick a tool, call it, wait for the result, repeat. Unlike most
-agents, if it picks badly the pancakes are cold and table six is loud.
+ticket, pick a tool, book the call, move on. Unlike most agents, if it
+picks badly the pancakes are cold and table six is loud.
 
 `tickets[i]` is an ordered list of step names for one order. Each tool is
 `{ name, can, minutes }`: `can` lists the step names it can perform, and
