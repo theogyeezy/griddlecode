@@ -71,7 +71,7 @@ export default function Workspace() {
       }
       setVerdict(v)
     } finally {
-      if (gen === judgeGen.current) setRunning(false)
+      setRunning(false)
     }
   }
 
