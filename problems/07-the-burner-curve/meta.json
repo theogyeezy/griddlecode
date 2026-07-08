@@ -1,0 +1,10 @@
+{
+  "id": 7,
+  "slug": "the-burner-curve",
+  "title": "The Burner Curve",
+  "difficulty": "Medium",
+  "pattern": "ML / Gradient Descent",
+  "functionName": { "typescript": "burnerCurve", "python": "burner_curve" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "float", "tolerance": 0.000001 }
+}
