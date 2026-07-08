@@ -45,6 +45,21 @@ describe('assembleVerdict', () => {
     )
     expect(v.kind).toBe('runtime_error')
   })
+  it('reports a runtime error when a checker problem has no registered checker', () => {
+    const m = meta({ slug: 'unregistered-problem', compare: { type: 'checker' } })
+    const v = assembleVerdict([{ args: [[2, 1]] }], [{ got: [2], stdout: '', ms: 1 }], m)
+    expect(v.kind).toBe('runtime_error')
+    if (v.kind === 'runtime_error') expect(v.message).toContain('checker')
+  })
+  it('reports a runtime error when a case result is missing', () => {
+    const v = assembleVerdict(
+      [{ args: [1], expected: 2 }, { args: [2], expected: 4 }],
+      [{ got: 2, stdout: '', ms: 1 }],
+      meta(),
+    )
+    expect(v.kind).toBe('runtime_error')
+    if (v.kind === 'runtime_error') expect(v.message).toContain('lost a case result')
+  })
   it('routes checker problems through the checker', () => {
     const m = meta({ slug: 'the-spatula-sort', compare: { type: 'checker' } })
     const good = assembleVerdict([{ args: [[3, 1, 2]] }], [{ got: [3, 2], stdout: '', ms: 1 }], m)

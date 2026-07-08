@@ -4,6 +4,12 @@ import { compareValues } from './compare'
 
 export function assembleVerdict(cases: Case[], runs: CaseRun[], meta: ProblemMeta): Verdict {
   const checker = meta.compare.type === 'checker' ? checkers[meta.slug] : null
+  if (meta.compare.type === 'checker' && !checker) {
+    return {
+      kind: 'runtime_error',
+      message: `No checker is registered for ${meta.slug}. This is a site bug, not yours.`,
+    }
+  }
   let totalMs = 0
   for (let i = 0; i < cases.length; i++) {
     const run = runs[i]
@@ -47,12 +53,25 @@ function newPyWorker(): Worker {
   return new Worker(new URL('./py.worker.ts', import.meta.url), { type: 'module' })
 }
 
-function waitReady(worker: Worker): Promise<void> {
-  return new Promise((resolve) => {
+const READY_TIMEOUT_MS = 60_000
+
+export function waitReady(worker: Worker, timeoutMs = READY_TIMEOUT_MS): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      clearTimeout(timer)
+      worker.removeEventListener('message', onMsg)
+    }
+    const timer = setTimeout(() => {
+      cleanup()
+      reject(new Error('The judge worker took too long to start. Check your connection and try again.'))
+    }, timeoutMs)
     const onMsg = (e: MessageEvent<WorkerResponse>) => {
       if (e.data.type === 'ready') {
-        worker.removeEventListener('message', onMsg)
+        cleanup()
         resolve()
+      } else if (e.data.type === 'boot_error') {
+        cleanup()
+        reject(new Error(e.data.message))
       }
     }
     worker.addEventListener('message', onMsg)
@@ -63,6 +82,7 @@ export function warmPython(): void {
   if (!pyWorker) {
     pyWorker = newPyWorker()
     pyReady = waitReady(pyWorker)
+    void pyReady.catch(() => {})
   }
 }
 
@@ -77,7 +97,14 @@ async function execute(
   let ephemeral = false
   if (language === 'python') {
     warmPython()
-    await pyReady
+    try {
+      await pyReady
+    } catch (e) {
+      pyWorker?.terminate()
+      pyWorker = null
+      pyReady = null
+      return { response: { type: 'fatal', message: (e as Error).message } }
+    }
     worker = pyWorker!
   } else {
     worker = newTsWorker()

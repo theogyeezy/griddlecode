@@ -37,3 +37,12 @@ test('untouched starter gets Wrong Answer', async ({ page }) => {
   await page.getByRole('button', { name: 'Submit' }).click()
   await expect(page.getByText('Wrong Answer')).toBeVisible({ timeout: 30_000 })
 })
+
+test('Python judge surfaces an error when the runtime cannot load', async ({ page }) => {
+  await page.context().route(/cdn\.jsdelivr\.net/, (route) => route.abort())
+  await page.goto('/#/problem/mise-en-place')
+  await page.locator('select.lang-select').selectOption('python')
+  await page.getByRole('button', { name: 'Submit' }).click()
+  await expect(page.getByText('Runtime Error')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByText(/Could not load the Python runtime|took too long/)).toBeVisible()
+})

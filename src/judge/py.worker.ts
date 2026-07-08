@@ -33,7 +33,14 @@ self.onmessage = async (
 }
 
 ;(async () => {
-  pyodidePromise = boot()
-  await pyodidePromise
-  self.postMessage({ type: 'ready' })
+  try {
+    pyodidePromise = boot()
+    await pyodidePromise
+    self.postMessage({ type: 'ready' })
+  } catch (err) {
+    self.postMessage({
+      type: 'boot_error',
+      message: `Could not load the Python runtime. Check your connection and try again. (${(err as Error).message})`,
+    })
+  }
 })()
