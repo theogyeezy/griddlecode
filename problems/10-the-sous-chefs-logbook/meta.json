@@ -1,0 +1,10 @@
+{
+  "id": 10,
+  "slug": "the-sous-chefs-logbook",
+  "title": "The Sous-Chef's Logbook",
+  "difficulty": "Medium",
+  "pattern": "Agents / ReAct",
+  "functionName": { "typescript": "auditTrace", "python": "audit_trace" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
