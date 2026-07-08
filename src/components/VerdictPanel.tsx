@@ -8,10 +8,12 @@ export default function VerdictPanel({
   verdict,
   running,
   pyBooting,
+  submitted,
 }: {
   verdict: Verdict | null
   running: boolean
   pyBooting: boolean
+  submitted: boolean
 }) {
   if (running) {
     return (
@@ -30,6 +32,16 @@ export default function VerdictPanel({
     )
   }
   if (verdict.kind === 'accepted') {
+    if (!submitted) {
+      return (
+        <div className="results">
+          <div className="verdict-banner verdict-accepted">Examples Passed</div>
+          <div className="judge-note">
+            The examples pass in {verdict.ms} ms. Submit to judge the full case set.
+          </div>
+        </div>
+      )
+    }
     return (
       <div className="results">
         <div className="verdict-banner verdict-accepted">Accepted</div>

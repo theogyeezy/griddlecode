@@ -27,6 +27,7 @@ export default function Workspace() {
   const [code, setCode] = useState('')
   const [verdict, setVerdict] = useState<Verdict | null>(null)
   const [running, setRunning] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const [tab, setTab] = useState<Tab>('statement')
   const [solved, setSolved] = useState(false)
   const judgeGen = useRef(0)
@@ -69,6 +70,7 @@ export default function Workspace() {
         markSolved(slug)
         setSolved(true)
       }
+      setSubmitted(caseSet === 'all')
       setVerdict(v)
     } finally {
       setRunning(false)
@@ -141,7 +143,12 @@ export default function Workspace() {
             }}
           />
         </div>
-        <VerdictPanel verdict={verdict} running={running} pyBooting={lang === 'python'} />
+        <VerdictPanel
+          verdict={verdict}
+          running={running}
+          pyBooting={lang === 'python'}
+          submitted={submitted}
+        />
       </section>
     </div>
   )

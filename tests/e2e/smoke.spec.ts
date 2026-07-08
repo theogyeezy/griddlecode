@@ -14,6 +14,7 @@ test('problem list shows all six problems', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('link', { name: /Mise en Place/ })).toBeVisible()
   await expect(page.getByRole('link', { name: /Crêpes Suzette/ })).toBeVisible()
+  await expect(page.locator('.problem-table tbody tr')).toHaveCount(6)
 })
 
 test('TypeScript submission is Accepted', async ({ page }) => {
