@@ -30,6 +30,7 @@ export interface CaseRun { got?: unknown; stdout: string; ms: number; error?: st
 
 export type WorkerResponse =
   | { type: 'ready' }
+  | { type: 'boot_error'; message: string }
   | { type: 'done'; runs: CaseRun[] }
   | { type: 'fatal'; message: string }
 

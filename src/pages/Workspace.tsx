@@ -72,6 +72,14 @@ export default function Workspace() {
       }
       setSubmitted(caseSet === 'all')
       setVerdict(v)
+    } catch (e) {
+      if (gen === judgeGen.current) {
+        setSubmitted(caseSet === 'all')
+        setVerdict({
+          kind: 'runtime_error',
+          message: e instanceof Error ? e.message : String(e),
+        })
+      }
     } finally {
       setRunning(false)
     }
