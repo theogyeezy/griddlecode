@@ -17,6 +17,10 @@ describe('compareValues deepEqual', () => {
     expect(compareValues({ a: 1, b: 2 }, { b: 2, a: 1 }, spec)).toBe(true)
     expect(compareValues({ a: 1 }, { a: 1, b: 2 }, spec)).toBe(false)
   })
+  it('rejects array vs plain object shape confusion', () => {
+    expect(compareValues([1, 2], { 0: 1, 1: 2 }, spec)).toBe(false)
+    expect(compareValues({ 0: 1, 1: 2 }, [1, 2], spec)).toBe(false)
+  })
 })
 
 describe('compareValues float', () => {

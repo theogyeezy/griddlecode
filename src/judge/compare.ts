@@ -6,6 +6,7 @@ function deepEqual(a: unknown, b: unknown, tolerance?: number): boolean {
     return a === b || (Number.isNaN(a) && Number.isNaN(b))
   }
   if (a === b) return true
+  if (Array.isArray(a) !== Array.isArray(b)) return false
   if (Array.isArray(a) && Array.isArray(b)) {
     if (a.length !== b.length) return false
     return a.every((v, i) => deepEqual(v, b[i], tolerance))
