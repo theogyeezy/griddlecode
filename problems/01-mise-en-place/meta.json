@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "slug": "mise-en-place",
+  "title": "Mise en Place",
+  "difficulty": "Easy",
+  "pattern": "Hash Map",
+  "functionName": { "typescript": "maxBatches", "python": "max_batches" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
