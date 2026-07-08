@@ -1,0 +1,10 @@
+{
+  "id": 5,
+  "slug": "the-spatula-sort",
+  "title": "The Spatula Sort",
+  "difficulty": "Hard",
+  "pattern": "Constructive / Custom Judge",
+  "functionName": { "typescript": "spatulaSort", "python": "spatula_sort" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "checker" }
+}
