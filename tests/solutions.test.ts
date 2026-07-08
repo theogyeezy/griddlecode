@@ -8,7 +8,7 @@ import type { Case, ProblemMeta } from '../src/types'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'problems')
 const dirs = fs
   .readdirSync(root)
-  .filter((d) => fs.existsSync(path.join(root, d, 'meta.json')))
+  .filter((d: string) => fs.existsSync(path.join(root, d, 'meta.json')))
   .sort()
 
 it('discovers at least one problem', () => {
