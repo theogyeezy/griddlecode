@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { bySlug, problems } from '../src/problems'
 
 describe('problem loader', () => {
-  it('loads all nine problems sorted by id', () => {
-    expect(problems.map((p) => p.meta.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+  it('loads all ten problems sorted by id', () => {
+    expect(problems.map((p) => p.meta.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
   })
   it('every problem has statement, starters, and cases', () => {
     for (const p of problems) {

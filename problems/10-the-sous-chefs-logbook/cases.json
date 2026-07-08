@@ -1,0 +1,114 @@
+{
+  "examples": [
+    {
+      "args": [
+        [
+          { "name": "check_walkin", "args": ["item"] },
+          { "name": "fire_griddle", "args": ["zone", "level"] },
+          { "name": "taste", "args": ["dish"] }
+        ],
+        [
+          { "kind": "thought", "text": "low on buttermilk?" },
+          { "kind": "action", "tool": "check_walkin", "args": ["item"] },
+          { "kind": "observation", "text": "two quarts left" },
+          { "kind": "thought", "text": "preheat before the rush" },
+          { "kind": "action", "tool": "fire_griddle", "args": ["zone", "level"] },
+          { "kind": "observation", "text": "zone 2 at 195C" }
+        ]
+      ],
+      "expected": [-1, 0]
+    },
+    {
+      "args": [
+        [
+          { "name": "check_walkin", "args": ["item"] },
+          { "name": "fire_griddle", "args": ["zone", "level"] },
+          { "name": "taste", "args": ["dish"] }
+        ],
+        [
+          { "kind": "thought", "text": "fancy" },
+          { "kind": "action", "tool": "sear_scallops", "args": ["item"] }
+        ]
+      ],
+      "expected": [1, 1]
+    }
+  ],
+  "hidden": [
+    {
+      "args": [
+        [{ "name": "fire_griddle", "args": ["zone", "level"] }],
+        [
+          { "kind": "thought", "text": "flip the order" },
+          { "kind": "action", "tool": "fire_griddle", "args": ["level", "zone"] }
+        ]
+      ],
+      "expected": [1, 2]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [
+          { "kind": "thought", "text": "hm" },
+          { "kind": "action", "tool": "taste", "args": [] }
+        ]
+      ],
+      "expected": [1, 2]
+    },
+    {
+      "args": [
+        [{ "name": "check_walkin", "args": ["item"] }],
+        [{ "kind": "action", "tool": "check_walkin", "args": ["item"] }]
+      ],
+      "expected": [0, 3]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [
+          { "kind": "thought", "text": "round one" },
+          { "kind": "action", "tool": "taste", "args": ["dish"] },
+          { "kind": "observation", "text": "needs salt" },
+          { "kind": "action", "tool": "taste", "args": ["dish"] }
+        ]
+      ],
+      "expected": [3, 3]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [{ "kind": "observation", "text": "who wrote this" }]
+      ],
+      "expected": [0, 4]
+    },
+    {
+      "args": [
+        [{ "name": "check_walkin", "args": ["item"] }],
+        [
+          { "kind": "thought", "text": "check stock" },
+          { "kind": "action", "tool": "check_walkin", "args": ["item"] },
+          { "kind": "observation", "text": "three flats of eggs" },
+          { "kind": "observation", "text": "still three flats" }
+        ]
+      ],
+      "expected": [3, 4]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [{ "kind": "action", "tool": "banana_bread", "args": [] }]
+      ],
+      "expected": [0, 1]
+    },
+    {
+      "args": [
+        [{ "name": "taste", "args": ["dish"] }],
+        [
+          { "kind": "thought", "text": "just thinking" },
+          { "kind": "thought", "text": "still thinking" },
+          { "kind": "thought", "text": "breakfast is a state of mind" }
+        ]
+      ],
+      "expected": [-1, 0]
+    }
+  ]
+}
