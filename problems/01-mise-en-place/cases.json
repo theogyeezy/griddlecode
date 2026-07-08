@@ -1,0 +1,62 @@
+{
+  "examples": [
+    {
+      "args": [
+        { "ap_flour": 240, "buttermilk": 480, "egg": 100, "brown_butter": 28, "baking_powder": 12, "baking_soda": 3, "salt": 6, "sugar": 25 },
+        { "ap_flour": 1000, "buttermilk": 1500, "egg": 450, "brown_butter": 90, "baking_powder": 40, "baking_soda": 11, "salt": 30, "sugar": 100 }
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        { "ap_flour": 240, "buttermilk": 480, "baking_soda": 3 },
+        { "ap_flour": 960, "buttermilk": 960 }
+      ],
+      "expected": 0
+    }
+  ],
+  "hidden": [
+    {
+      "args": [
+        { "ap_flour": 240, "buttermilk": 480, "egg": 100, "brown_butter": 28, "baking_powder": 12, "baking_soda": 3, "salt": 6, "sugar": 25 },
+        { "ap_flour": 240, "buttermilk": 480, "egg": 100, "brown_butter": 28, "baking_powder": 12, "baking_soda": 3, "salt": 6, "sugar": 25 }
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        { "ap_flour": 240, "buttermilk": 480, "egg": 100 },
+        { "ap_flour": 239, "buttermilk": 99999, "egg": 99999 }
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        { "flour": 100, "milk": 200 },
+        { "flour": 1000, "milk": 1000, "vanilla": 50 }
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        { "flour": 1 },
+        { "flour": 1000000 }
+      ],
+      "expected": 1000000
+    },
+    {
+      "args": [
+        { "flour": 100, "salt": 5 },
+        { "flour": 500, "salt": 0 }
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        { "egg": 100 },
+        { "egg": 950 }
+      ],
+      "expected": 9
+    }
+  ]
+}
