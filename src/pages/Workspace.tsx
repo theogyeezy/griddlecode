@@ -1,7 +1,7 @@
 import { javascript } from '@codemirror/lang-javascript'
 import { python } from '@codemirror/lang-python'
 import CodeMirror from '@uiw/react-codemirror'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import StatementView from '../components/StatementView'
 import VerdictPanel from '../components/VerdictPanel'
@@ -29,12 +29,14 @@ export default function Workspace() {
   const [running, setRunning] = useState(false)
   const [tab, setTab] = useState<Tab>('statement')
   const [solved, setSolved] = useState(false)
+  const judgeGen = useRef(0)
 
   useEffect(() => {
     warmPython()
   }, [])
 
   useEffect(() => {
+    judgeGen.current += 1
     if (!problem) return
     setCode(loadDraft(slug, lang) ?? problem.starter[lang])
     setVerdict(null)
@@ -57,17 +59,19 @@ export default function Workspace() {
   }
 
   const judge = async (caseSet: 'examples' | 'all') => {
+    const gen = ++judgeGen.current
     setRunning(true)
     setTab('result')
     try {
       const { verdict: v } = await runSubmission({ language: lang, code, problem, caseSet })
+      if (gen !== judgeGen.current) return
       if (v.kind === 'accepted' && caseSet === 'all') {
         markSolved(slug)
         setSolved(true)
       }
       setVerdict(v)
     } finally {
-      setRunning(false)
+      if (gen === judgeGen.current) setRunning(false)
     }
   }
 
@@ -112,6 +116,7 @@ export default function Workspace() {
           <button
             className="btn"
             onClick={() => {
+              judgeGen.current += 1
               clearDraft(slug, lang)
               setCode(problem.starter[lang])
             }}
