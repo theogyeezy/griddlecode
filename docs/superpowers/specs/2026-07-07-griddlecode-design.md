@@ -65,9 +65,9 @@ Six problems: 2 Easy, 2 Medium, 2 Hard. Every statement is LeetCode-style markdo
 ### 4. Soufflé Pancake Service (Medium)
 
 - **Recipe:** Japanese soufflé pancakes: whipped meringue folded into the base, cooked low in ring molds with a lid, fixed minutes per pancake on the griddle. The griddle fits `rings` molds at once.
-- **Task:** brunch orders arrive as counts of pancakes; pancakes start whenever a ring frees up, orders must begin in FIFO order, and an order finishes when its last pancake comes off. Return each order's finish time.
+- **Task:** brunch orders arrive as lists of per-pancake cook minutes (soufflé batter deflates as it sits, so times vary); pancakes start whenever a ring frees up, in global FIFO order, and an order finishes when its last pancake comes off. Return each order's finish time. (Amended from a single shared cook time, which admits a closed-form answer and defeats the heap pattern.)
 - **Pattern:** min-heap simulation / scheduling.
-- **Signatures:** `serviceTimes(orders: number[], rings: number, cookMinutes: number): number[]` / `service_times(orders: list[int], rings: int, cook_minutes: int) -> list[int]`
+- **Signatures:** `serviceTimes(orders: number[][], rings: number): number[]` / `service_times(orders: list[list[int]], rings: int) -> list[int]`
 
 ### 5. The Spatula Sort (Hard)
 

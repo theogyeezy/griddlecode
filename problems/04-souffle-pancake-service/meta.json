@@ -1,0 +1,10 @@
+{
+  "id": 4,
+  "slug": "souffle-pancake-service",
+  "title": "Soufflé Pancake Service",
+  "difficulty": "Medium",
+  "pattern": "Heap / Simulation",
+  "functionName": { "typescript": "serviceTimes", "python": "service_times" },
+  "timeLimitMs": { "typescript": 2000, "python": 4000 },
+  "compare": { "type": "deepEqual" }
+}
